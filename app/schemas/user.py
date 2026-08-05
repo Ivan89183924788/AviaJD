@@ -4,7 +4,7 @@ class UserCreate(BaseModel):
     password: str
     full_name: str|None=None
     phone:str|None=None
-    role:str="user"
+    role: str|None=None
 class UserLogin(BaseModel):
     email: str
     password: str

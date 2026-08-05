@@ -12,7 +12,7 @@ async def create_booking(data:BookingCreate,db:AsyncSession=Depends(get_db)):
     if not booking:
         raise HTTPException(status_code=404, detail="Booking not found")
     return booking
-@router.get("/")
+@router.get("/booking")
 async def get_booking(db:AsyncSession=Depends(get_db)):
     return await BookingService.get_all(db)
 @router.delete("/{booking_id}")

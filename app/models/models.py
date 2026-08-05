@@ -1,4 +1,4 @@
-from sqlalchemy import String, ForeignKey, Float, Boolean
+from sqlalchemy import String, ForeignKey, Float, Boolean, Date, Time
 from sqlalchemy.orm import DeclarativeBase, Mapped
 from sqlalchemy.testing.schema import mapped_column
 class Base(DeclarativeBase): pass
@@ -10,12 +10,19 @@ class User(Base):
     full_name:Mapped[str]=mapped_column(String,nullable=True)
     phone:Mapped[str]=mapped_column(String,nullable=True)
     role:Mapped[str]=mapped_column(String,default='user')
+
 class Trip(Base):
     __tablename__ = 'trips'
     id:Mapped[int]=mapped_column(primary_key=True)
     from_city:Mapped[str]=mapped_column(String)
     to_city:Mapped[str]=mapped_column(String)
     price:Mapped[float]=mapped_column(Float)
+    departure_date:Mapped[Date]=mapped_column(Date,nullable=True)
+    departure_time:Mapped[String]=mapped_column(String,nullable=True)
+    return_date: Mapped[Date] = mapped_column(Date, nullable=True)
+    return_time: Mapped[String] = mapped_column(String, nullable=True)
+    carrier:Mapped[str]=mapped_column(String,nullable=True)
+    transport:Mapped[str]=mapped_column(String,nullable=True)
 class Booking(Base):
     __tablename__ = 'bookings'
     id:Mapped[int]=mapped_column(primary_key=True)
