@@ -1,0 +1,11 @@
+alembic.ini#
+
+.venv/
+__pycache__/
+*.pyc
+alembic/versions/__pycache__/
+node_modules/
+dist/
+.vite/
+.idea/
+.env
